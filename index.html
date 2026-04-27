@@ -1,1894 +1,792 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pixel Barbershop — Impeccable • Artisan • Refined</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PAP Level UP Barbershop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<!-- Lucide Icons CDN — swap any icon name at data-icon attribute -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <style>
-  :root {
-    --green: #1DB954;
-    --green-dark: #0F6E30;
-    --green-deep: #0a3d1a;
-    --black: #0a0a0a;
-    --black-2: #111111;
-    --black-3: #1a1a1a;
-    --black-4: #222222;
-    --white: #f5f5f0;
-    --white-2: #e8e8e0;
-    --gray: #888888;
-    --gray-light: #555555;
-    --font-display: 'Bebas Neue', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
-    --font-mono: 'Space Mono', monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* ===== SCROLLBAR ===== */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--black); }
-  ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
-
-  /* ===== NAV ===== */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 1.2rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(10,10,10,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(29,185,84,0.15);
-    transition: all 0.3s;
-  }
-
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-  }
-
-  .nav-logo-icon {
-    width: 36px; height: 36px;
-    background: var(--green);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .nav-logo-icon::before {
-    content: '';
-    position: absolute;
-    width: 20px; height: 20px;
-    background: var(--black);
-    clip-path: polygon(0 0, 60% 0, 60% 60%, 100% 60%, 100% 100%, 40% 100%, 40% 40%, 0 40%);
-  }
-
-  .nav-logo-icon::after {
-    content: '';
-    position: absolute;
-    bottom: 4px; right: 4px;
-    width: 6px; height: 6px;
-    background: var(--black);
-    border-radius: 1px;
-  }
-
-  .nav-logo-text {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    letter-spacing: 2px;
-    color: var(--white);
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--gray);
-    text-decoration: none;
-    font-size: 0.85rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: color 0.2s;
-    font-weight: 500;
-  }
-
-  .nav-links a:hover { color: var(--green); }
-
-  .nav-cta {
-    background: var(--green);
-    color: var(--black) !important;
-    padding: 0.5rem 1.2rem;
-    border-radius: 4px;
-    font-weight: 700 !important;
-    transition: background 0.2s !important;
-  }
-
-  .nav-cta:hover { background: #17a348 !important; color: var(--black) !important; }
-
-  .nav-hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 4px;
-  }
-
-  .nav-hamburger span {
-    width: 24px; height: 2px;
-    background: var(--white);
-    border-radius: 1px;
-    transition: all 0.3s;
-  }
-
-  /* ===== HERO ===== */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    padding: 0 2rem;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background: 
-      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(29,185,84,0.08) 0%, transparent 60%),
-      radial-gradient(ellipse 30% 50% at 20% 80%, rgba(29,185,84,0.05) 0%, transparent 50%);
-  }
-
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image: 
-      linear-gradient(rgba(29,185,84,0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(29,185,84,0.06) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
-  .hero-image-container {
-    position: absolute;
-    right: 0; top: 0; bottom: 0;
-    width: 50%;
-    overflow: hidden;
-  }
-
-  .hero-image-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    filter: brightness(0.35) saturate(0.8);
-  }
-
-  .hero-image-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--black) 0%, rgba(10,10,10,0.6) 40%, transparent 70%);
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 650px;
-    padding: 8rem 0 4rem;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(29,185,84,0.12);
-    border: 1px solid rgba(29,185,84,0.3);
-    padding: 0.4rem 1rem;
-    border-radius: 100px;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 1.5rem;
-    font-family: var(--font-mono);
-  }
-
-  .hero-badge span {
-    width: 6px; height: 6px;
-    background: var(--green);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.4); }
-  }
-
-  .hero-title {
-    font-family: var(--font-display);
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    line-height: 0.95;
-    letter-spacing: 2px;
-    margin-bottom: 1.5rem;
-    color: var(--white);
-  }
-
-  .hero-title .accent { color: var(--green); }
-
-  .hero-tagline {
-    font-size: 1rem;
-    color: var(--gray);
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-    font-family: var(--font-mono);
-  }
-
-  .hero-desc {
-    color: var(--white-2);
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin-bottom: 2.5rem;
-    max-width: 480px;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 3rem;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--green);
-    color: var(--black);
-    padding: 0.85rem 2rem;
-    border-radius: 4px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transition: all 0.2s;
-  }
-
-  .btn-primary:hover {
-    background: #17a348;
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: transparent;
-    color: var(--white);
-    padding: 0.85rem 2rem;
-    border-radius: 4px;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border: 1px solid rgba(255,255,255,0.2);
-    transition: all 0.2s;
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--green);
-    color: var(--green);
-  }
-
-  .hero-stats {
-    display: flex;
-    gap: 2.5rem;
-  }
-
-  .hero-stat-num {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    color: var(--green);
-    line-height: 1;
-  }
-
-  .hero-stat-label {
-    font-size: 0.75rem;
-    color: var(--gray);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-
-  /* ===== MARQUEE ===== */
-  .marquee-strip {
-    background: var(--green);
-    padding: 0.7rem 0;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .marquee-track {
-    display: flex;
-    white-space: nowrap;
-    animation: marquee 20s linear infinite;
-    gap: 0;
-  }
-
-  .marquee-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 0 2rem;
-    font-family: var(--font-display);
-    font-size: 1rem;
-    letter-spacing: 3px;
-    color: var(--black);
-  }
-
-  .marquee-dot {
-    width: 6px; height: 6px;
-    background: rgba(0,0,0,0.3);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* ===== SECTIONS GENERAL ===== */
-  section { padding: 5rem 2rem; }
-
-  .container { max-width: 1100px; margin: 0 auto; }
-
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 0.8rem;
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    letter-spacing: 1px;
-    line-height: 1;
-    color: var(--white);
-    margin-bottom: 1.2rem;
-  }
-
-  .section-desc {
-    color: var(--gray);
-    font-size: 1rem;
-    max-width: 500px;
-    line-height: 1.7;
-  }
-
-  /* ===== ABOUT ===== */
-  .about { background: var(--black-2); }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .about-image-stack {
-    position: relative;
-    height: 480px;
-  }
-
-  .about-img-main {
-    position: absolute;
-    left: 0; top: 0;
-    width: 75%;
-    height: 85%;
-    object-fit: cover;
-    border-radius: 4px;
-    filter: brightness(0.85);
-  }
-
-  .about-img-secondary {
-    position: absolute;
-    right: 0; bottom: 0;
-    width: 50%;
-    height: 55%;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 3px solid var(--black-2);
-    filter: brightness(0.85);
-  }
-
-  .about-badge-float {
-    position: absolute;
-    left: 55%; bottom: 30%;
-    background: var(--green);
-    color: var(--black);
-    padding: 0.8rem 1.2rem;
-    border-radius: 4px;
-    font-family: var(--font-display);
-    font-size: 1rem;
-    letter-spacing: 1px;
-    text-align: center;
-    min-width: 120px;
-    box-shadow: 0 8px 32px rgba(29,185,84,0.3);
-  }
-
-  .about-badge-float strong { display: block; font-size: 2rem; line-height: 1; }
-
-  .about-features {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  .about-feature {
-    background: var(--black-3);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 8px;
-    padding: 1.2rem;
-    display: flex;
-    gap: 0.8rem;
-    align-items: flex-start;
-    transition: border-color 0.2s;
-  }
-
-  .about-feature:hover { border-color: rgba(29,185,84,0.3); }
-
-  .about-feature-icon {
-    width: 32px; height: 32px;
-    background: rgba(29,185,84,0.12);
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--green);
-    font-size: 0.85rem;
-    flex-shrink: 0;
-  }
-
-  .about-feature-text h4 {
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 2px;
-    color: var(--white);
-  }
-
-  .about-feature-text p {
-    font-size: 0.78rem;
-    color: var(--gray);
-    line-height: 1.4;
-  }
-
-  /* ===== SERVICES ===== */
-  .services { background: var(--black); }
-
-  .services-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 3rem;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .service-card {
-    background: var(--black);
-    padding: 2rem;
-    transition: background 0.25s;
-    cursor: default;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .service-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--green);
-    transform: scaleX(0);
-    transition: transform 0.3s;
-    transform-origin: left;
-  }
-
-  .service-card:hover { background: var(--black-3); }
-  .service-card:hover::before { transform: scaleX(1); }
-
-  .service-icon {
-    width: 48px; height: 48px;
-    background: rgba(29,185,84,0.1);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-    color: var(--green);
-    margin-bottom: 1.2rem;
-    transition: background 0.25s;
-  }
-
-  .service-card:hover .service-icon { background: rgba(29,185,84,0.2); }
-
-  .service-name {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    letter-spacing: 1px;
-    margin-bottom: 0.5rem;
-    color: var(--white);
-  }
-
-  .service-desc {
-    font-size: 0.85rem;
-    color: var(--gray);
-    line-height: 1.5;
-    margin-bottom: 1.2rem;
-  }
-
-  .service-price {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: var(--green);
-  }
-
-  /* ===== GALLERY ===== */
-  .gallery { background: var(--black-2); overflow: hidden; }
-
-  .gallery-header { margin-bottom: 2.5rem; }
-
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 200px);
-    gap: 6px;
-  }
-
-  .gallery-item {
-    overflow: hidden;
-    border-radius: 4px;
-    position: relative;
-  }
-
-  .gallery-item:first-child {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-
-  .gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.75) saturate(0.8);
-    transition: all 0.5s ease;
-  }
-
-  .gallery-item:hover img {
-    transform: scale(1.06);
-    filter: brightness(0.9) saturate(1);
-  }
-
-  .gallery-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .gallery-item:hover .gallery-overlay { opacity: 1; }
-
-  /* ===== BRANCHES ===== */
-  .branches { background: var(--black); }
-
-  .branches-header { margin-bottom: 3rem; }
-
-  .branches-filter {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-bottom: 2.5rem;
-  }
-
-  .filter-btn {
-    padding: 0.45rem 1.2rem;
-    border-radius: 100px;
-    border: 1px solid rgba(255,255,255,0.12);
-    background: transparent;
-    color: var(--gray);
-    font-size: 0.82rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: var(--font-mono);
-  }
-
-  .filter-btn.active, .filter-btn:hover {
-    background: var(--green);
-    border-color: var(--green);
-    color: var(--black);
-  }
-
-  .branches-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1rem;
-  }
-
-  .branch-card {
-    background: var(--black-2);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 8px;
-    overflow: hidden;
-    transition: all 0.25s;
-  }
-
-  .branch-card:hover {
-    border-color: rgba(29,185,84,0.25);
-    transform: translateY(-3px);
-  }
-
-  .branch-card-header {
-    padding: 1.2rem 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-  }
-
-  .branch-city {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 3px;
-  }
-
-  .branch-name {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    letter-spacing: 1px;
-    color: var(--white);
-  }
-
-  .branch-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.72rem;
-    color: var(--green);
-    background: rgba(29,185,84,0.1);
-    padding: 0.25rem 0.7rem;
-    border-radius: 100px;
-    white-space: nowrap;
-  }
-
-  .branch-status i { font-size: 0.55rem; }
-
-  .branch-card-body { padding: 1.2rem 1.5rem; }
-
-  .branch-info {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-    font-size: 0.85rem;
-    color: var(--gray);
-    margin-bottom: 0.7rem;
-  }
-
-  .branch-info i { color: var(--green); width: 14px; margin-top: 2px; flex-shrink: 0; }
-
-  .branch-barbers {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.05);
-  }
-
-  .branch-barbers-label {
-    font-size: 0.72rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--gray-light);
-    margin-bottom: 0.6rem;
-    font-family: var(--font-mono);
-  }
-
-  .barber-avatars { display: flex; gap: 6px; flex-wrap: wrap; }
-
-  .barber-chip {
-    background: var(--black-3);
-    border: 1px solid rgba(255,255,255,0.08);
-    padding: 0.25rem 0.7rem;
-    border-radius: 100px;
-    font-size: 0.75rem;
-    color: var(--white-2);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .barber-chip i { color: var(--green); font-size: 0.6rem; }
-
-  .branch-card-footer {
-    padding: 1rem 1.5rem;
-    border-top: 1px solid rgba(255,255,255,0.05);
-  }
-
-  .branch-book-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    background: rgba(29,185,84,0.08);
-    border: 1px solid rgba(29,185,84,0.2);
-    color: var(--green);
-    padding: 0.65rem;
-    border-radius: 4px;
-    font-size: 0.82rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-  }
-
-  .branch-book-btn:hover {
-    background: var(--green);
-    color: var(--black);
-  }
-
-  /* ===== BOOKING MODAL ===== */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.85);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    backdrop-filter: blur(6px);
-  }
-
-  .modal-overlay.open { display: flex; }
-
-  .modal {
-    background: var(--black-2);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-    width: 100%;
-    max-width: 500px;
-    max-height: 90vh;
-    overflow-y: auto;
-    animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  @keyframes modalIn {
-    from { opacity: 0; transform: translateY(20px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  .modal-header {
-    padding: 1.5rem 2rem;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .modal-title {
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    letter-spacing: 1px;
-  }
-
-  .modal-close {
-    width: 32px; height: 32px;
-    background: rgba(255,255,255,0.06);
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    color: var(--white);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.85rem;
-    transition: background 0.2s;
-  }
-
-  .modal-close:hover { background: rgba(255,255,255,0.12); }
-
-  .modal-body { padding: 2rem; }
-
-  .form-group { margin-bottom: 1.2rem; }
-
-  .form-label {
-    display: block;
-    font-size: 0.75rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin-bottom: 0.5rem;
-    font-family: var(--font-mono);
-  }
-
-  .form-control {
-    width: 100%;
-    background: var(--black-3);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 6px;
-    padding: 0.75rem 1rem;
-    color: var(--white);
-    font-size: 0.9rem;
-    font-family: var(--font-body);
-    outline: none;
-    transition: border-color 0.2s;
-    appearance: none;
-    -webkit-appearance: none;
-  }
-
-  .form-control:focus { border-color: var(--green); }
-
-  select.form-control {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    padding-right: 2.5rem;
-    cursor: pointer;
-  }
-
-  select.form-control option { background: var(--black-3); }
-
-  .barber-selector {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-
-  .barber-option {
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 6px;
-    padding: 0.75rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .barber-option:hover { border-color: rgba(29,185,84,0.3); }
-
-  .barber-option.selected {
-    border-color: var(--green);
-    background: rgba(29,185,84,0.08);
-  }
-
-  .barber-option input[type="radio"] { display: none; }
-
-  .barber-avatar-sm {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    background: rgba(29,185,84,0.15);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--green);
-    font-size: 0.8rem;
-    flex-shrink: 0;
-  }
-
-  .barber-option-name {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--white);
-  }
-
-  .barber-option-role {
-    font-size: 0.7rem;
-    color: var(--gray);
-  }
-
-  .selected-branch-info {
-    background: rgba(29,185,84,0.06);
-    border: 1px solid rgba(29,185,84,0.15);
-    border-radius: 6px;
-    padding: 0.8rem 1rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.85rem;
-    color: var(--green);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .wa-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    background: #25D366;
-    color: #fff;
-    padding: 0.9rem;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    border: none;
-    transition: background 0.2s;
-    margin-top: 1.5rem;
-  }
-
-  .wa-btn:hover { background: #1da851; }
-
-  /* ===== TESTIMONIALS ===== */
-  .testimonials { background: var(--black-2); }
-
-  .testi-header { margin-bottom: 3rem; }
-
-  .testi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1rem;
-  }
-
-  .testi-card {
-    background: var(--black-3);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 8px;
-    padding: 1.5rem;
-    transition: border-color 0.25s;
-  }
-
-  .testi-card:hover { border-color: rgba(29,185,84,0.2); }
-
-  .testi-stars {
-    color: var(--green);
-    font-size: 0.8rem;
-    margin-bottom: 1rem;
-    letter-spacing: 2px;
-  }
-
-  .testi-text {
-    font-size: 0.9rem;
-    color: var(--white-2);
-    line-height: 1.65;
-    margin-bottom: 1.2rem;
-    font-style: italic;
-  }
-
-  .testi-author {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-  }
-
-  .testi-avatar {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: rgba(29,185,84,0.12);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--green);
-    font-size: 0.75rem;
-    font-weight: 700;
-    font-family: var(--font-mono);
-    flex-shrink: 0;
-  }
-
-  .testi-name { font-weight: 600; font-size: 0.85rem; }
-  .testi-loc { font-size: 0.75rem; color: var(--gray); }
-
-  /* ===== MEMBERSHIP ===== */
-  .membership {
-    background: var(--black);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .membership::before {
-    content: '';
-    position: absolute;
-    left: 50%; top: 0; bottom: 0;
-    width: 1px;
-    background: linear-gradient(to bottom, transparent, rgba(29,185,84,0.2), transparent);
-    transform: translateX(-50%);
-  }
-
-  .membership-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .membership-perks { list-style: none; margin-top: 1.5rem; }
-
-  .membership-perks li {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    font-size: 0.9rem;
-    color: var(--white-2);
-  }
-
-  .membership-perks li i { color: var(--green); font-size: 0.75rem; width: 14px; }
-
-  .membership-card {
-    background: var(--black-2);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px;
-    padding: 2.5rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .membership-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--green);
-  }
-
-  .membership-price {
-    font-family: var(--font-display);
-    font-size: 4rem;
-    color: var(--green);
-    line-height: 1;
-    margin: 1rem 0 0.2rem;
-  }
-
-  .membership-period {
-    font-size: 0.8rem;
-    color: var(--gray);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-
-  .membership-card-features {
-    list-style: none;
-    text-align: left;
-    margin: 1.5rem 0;
-  }
-
-  .membership-card-features li {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.5rem 0;
-    font-size: 0.85rem;
-    color: var(--white-2);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-  }
-
-  .membership-card-features li i { color: var(--green); font-size: 0.65rem; }
-
-  /* ===== FOOTER ===== */
-  footer {
-    background: var(--black-2);
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding: 4rem 2rem 2rem;
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.8fr 1fr 1fr 1fr;
-    gap: 3rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .footer-brand p {
-    color: var(--gray);
-    font-size: 0.85rem;
-    line-height: 1.6;
-    margin: 1rem 0 1.5rem;
-    max-width: 260px;
-  }
-
-  .footer-socials {
-    display: flex;
-    gap: 0.6rem;
-  }
-
-  .social-btn {
-    width: 36px; height: 36px;
-    border-radius: 6px;
-    border: 1px solid rgba(255,255,255,0.1);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--gray);
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: all 0.2s;
-  }
-
-  .social-btn:hover {
-    border-color: var(--green);
-    color: var(--green);
-  }
-
-  .footer-col h4 {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin-bottom: 1.2rem;
-  }
-
-  .footer-col ul { list-style: none; }
-
-  .footer-col ul li {
-    margin-bottom: 0.6rem;
-  }
-
-  .footer-col ul li a {
-    color: var(--white-2);
-    text-decoration: none;
-    font-size: 0.88rem;
-    transition: color 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .footer-col ul li a:hover { color: var(--green); }
-
-  .footer-bottom {
-    max-width: 1100px;
-    margin: 3rem auto 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .footer-bottom p {
-    font-size: 0.78rem;
-    color: var(--gray);
-    font-family: var(--font-mono);
-  }
-
-  .footer-tagline {
-    font-family: var(--font-display);
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    color: var(--gray-light);
-  }
-
-  /* ===== FLOATING BOOK ===== */
-  .float-book {
-    position: fixed;
-    bottom: 2rem; right: 2rem;
-    z-index: 50;
-    background: var(--green);
-    color: var(--black);
-    padding: 0.85rem 1.5rem;
-    border-radius: 100px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    border: none;
-    box-shadow: 0 4px 24px rgba(29,185,84,0.35);
-    transition: all 0.2s;
-    text-decoration: none;
-  }
-
-  .float-book:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 32px rgba(29,185,84,0.4);
-  }
-
-  /* ===== MOBILE NAV ===== */
-  .mobile-nav {
-    display: none;
-    position: fixed;
-    top: 70px; left: 0; right: 0;
-    background: var(--black-2);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    z-index: 99;
-    padding: 1.5rem 2rem;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .mobile-nav.open { display: flex; }
-  .mobile-nav a { color: var(--white-2); text-decoration: none; font-size: 1rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.2rem; }
-    .nav-links { display: none; }
-    .nav-hamburger { display: flex; }
-
-    .hero-image-container { display: none; }
-    .hero-content { max-width: 100%; padding: 7rem 0 3rem; }
-    .hero-title { font-size: 3.5rem; }
-    .hero-stats { gap: 1.5rem; }
-
-    .about-grid { grid-template-columns: 1fr; }
-    .about-image-stack { height: 300px; }
-    .about-badge-float { left: auto; right: 0; bottom: 1rem; }
-
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 160px); }
-    .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
-
-    .membership-inner { grid-template-columns: 1fr; }
-
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
-
-    section { padding: 3.5rem 1.2rem; }
-  }
-
-  @media (max-width: 480px) {
-    .hero-title { font-size: 2.8rem; }
-    .about-features { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr; }
-    .footer-bottom { flex-direction: column; text-align: center; }
-    .barber-selector { grid-template-columns: 1fr; }
-  }
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root{
+  --gold:#b8973a; --gold2:#d4af5a; --gold3:#f0d898;
+  --d0:#060606; --d1:#0e0e0e; --d2:#161616; --d3:#1e1e1e; --d4:#282828;
+  --w:#f2ece0; --wm:#b0a48e; --wg:#6a5e4c; --ws:#2e2820;
+  --red:#7a1515;
+  --font-head:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',sans-serif;
+  --r4:4px; --r8:8px;
+  --transition:.22s ease;
+}
+/* ─── RESET ──────────────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--font-body);background:var(--d0);color:var(--w);overflow-x:hidden;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+button{font-family:var(--font-body);cursor:pointer;}
+a{text-decoration:none;color:inherit;}
+
+/* ─── UTILITY ────────────────────────────────────────── */
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:1rem;}
+.eyebrow-line{width:28px;height:1px;background:var(--gold);flex-shrink:0;}
+.eyebrow-text{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:400;}
+.section-title{font-family:var(--font-head);font-size:clamp(1.8rem,4vw,2.8rem);color:var(--w);line-height:1.1;font-weight:700;}
+.section-title em{color:var(--gold2);font-style:italic;}
+.section-body{font-size:14px;color:var(--wm);line-height:1.9;font-weight:300;}
+.gold-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(184,151,58,.3),transparent);}
+
+.btn-gold{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:#000;border:none;
+  padding:13px 32px;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:500;transition:background var(--transition);
+}
+.btn-gold:hover{background:var(--gold2);}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--w);
+  border:1px solid rgba(184,151,58,.3);
+  padding:13px 32px;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:400;transition:all var(--transition);
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold2);}
+
+/* ─── NAV ────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:60px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1rem,4vw,3rem);
+  background:rgba(6,6,6,.94);
+  border-bottom:1px solid rgba(184,151,58,.1);
+  backdrop-filter:blur(12px);
+}
+.nav-logo{font-family:var(--font-head);font-size:15px;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);}
+.nav-links{display:flex;gap:clamp(1rem,3vw,2.5rem);align-items:center;}
+.nav-links a{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--wg);transition:color var(--transition);}
+.nav-links a:hover{color:var(--gold2);}
+.nav-book{
+  background:var(--gold);color:#000;border:none;
+  padding:8px 20px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:500;
+  transition:background var(--transition);
+}
+.nav-book:hover{background:var(--gold2);}
+.nav-burger{display:none;background:none;border:none;color:var(--w);padding:4px;}
+.mobile-menu{
+  display:none;position:fixed;top:60px;left:0;right:0;z-index:998;
+  background:rgba(6,6,6,.98);border-bottom:1px solid rgba(184,151,58,.1);
+  padding:1.5rem 2rem 2rem;flex-direction:column;gap:1rem;
+}
+.mobile-menu a{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--wm);padding:.5rem 0;border-bottom:1px solid var(--ws);}
+.mobile-menu.open{display:flex;}
+
+/* ─── HERO ───────────────────────────────────────────── */
+.hero{
+  min-height:100svh;display:grid;
+  grid-template-columns:1fr 1fr;
+  padding-top:60px;position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(3rem,8vw,6rem) clamp(1.5rem,5vw,4rem);
+  background:var(--d0);position:relative;z-index:2;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(184,151,58,.2);padding:5px 14px;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;align-self:flex-start;
+}
+.hero h1{
+  font-family:var(--font-head);
+  font-size:clamp(2.8rem,6vw,5rem);
+  line-height:.95;color:var(--w);margin-bottom:.5rem;font-weight:700;
+}
+.hero h1 em{color:var(--gold2);font-style:italic;display:block;}
+.hero-sub{font-family:var(--font-head);font-size:clamp(1rem,2vw,1.4rem);color:var(--wg);margin-bottom:1.8rem;font-style:italic;}
+.hero-body{font-size:14px;color:var(--wm);line-height:1.9;max-width:400px;margin-bottom:2.5rem;font-weight:300;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:0;margin-top:3rem;border-top:1px solid var(--ws);}
+.stat{padding:1.2rem 1.5rem 1.2rem 0;margin-right:1.5rem;border-right:1px solid var(--ws);}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:var(--font-head);font-size:1.6rem;color:var(--gold2);font-weight:700;line-height:1;}
+.stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--wg);margin-top:4px;}
+
+/* Hero right — image upload zone */
+.hero-right{
+  position:relative;background:var(--d2);overflow:hidden;
+  min-height:500px;
+}
+.img-zone{
+  width:100%;height:100%;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.img-zone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;}
+.img-zone-overlay{
+  position:absolute;inset:0;z-index:2;
+  background:linear-gradient(to right,rgba(6,6,6,.4) 0%,transparent 40%);
+  pointer-events:none;
+}
+.upload-hint{
+  position:absolute;bottom:1.5rem;right:1.5rem;z-index:3;
+  display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+}
+.upload-btn{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(6,6,6,.8);border:1px solid rgba(184,151,58,.3);
+  color:var(--gold);padding:8px 14px;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all var(--transition);font-family:var(--font-body);
+}
+.upload-btn:hover{border-color:var(--gold);background:rgba(6,6,6,.95);}
+.upload-note{font-size:10px;color:var(--wg);letter-spacing:1px;}
+.hero-bg-pattern{
+  position:absolute;inset:0;pointer-events:none;
+  opacity:0.018;
+  background-image:linear-gradient(rgba(184,151,58,1) 1px,transparent 1px),linear-gradient(90deg,rgba(184,151,58,1) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+
+/* ─── MARQUEE ────────────────────────────────────────── */
+.marquee-wrap{
+  overflow:hidden;border-top:1px solid rgba(184,151,58,.1);
+  border-bottom:1px solid rgba(184,151,58,.1);
+  background:var(--d1);padding:13px 0;
+}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 24s linear infinite;width:max-content;}
+.marquee-item{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--wg);padding:0 2rem;display:inline-flex;align-items:center;gap:2rem;}
+.marquee-dot{width:3px;height:3px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ─── ABOUT (split) ──────────────────────────────────── */
+.about-section{display:grid;grid-template-columns:1fr 1fr;min-height:70vh;}
+.about-visual{
+  background:var(--d2);position:relative;overflow:hidden;min-height:400px;
+}
+.about-visual .img-zone{width:100%;height:100%;}
+.about-visual .upload-hint{bottom:1.5rem;right:1.5rem;}
+.about-text{
+  padding:clamp(3rem,7vw,5rem) clamp(1.5rem,5vw,4rem);
+  background:var(--d1);display:flex;flex-direction:column;justify-content:center;gap:1.5rem;
+}
+.about-metrics{display:flex;gap:0;flex-wrap:wrap;}
+.metric{padding:0 2rem 0 0;margin-right:2rem;border-right:1px solid var(--ws);}
+.metric:last-child{border-right:none;margin-right:0;padding-right:0;}
+.metric-num{font-family:var(--font-head);font-size:2rem;color:var(--gold2);font-weight:700;line-height:1;}
+.metric-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--wg);margin-top:4px;}
+
+/* ─── SERVICES ───────────────────────────────────────── */
+.services-section{background:var(--d0);padding:clamp(4rem,8vw,6rem) clamp(1.5rem,4vw,3rem);}
+.services-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:3rem;gap:1rem;flex-wrap:wrap;
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(184,151,58,.08);
+  border:1px solid rgba(184,151,58,.08);
+}
+.svc{
+  background:var(--d1);padding:2.5rem 2rem;
+  position:relative;overflow:hidden;transition:background var(--transition);
+}
+.svc:hover{background:var(--d2);}
+.svc-num{
+  font-family:var(--font-head);font-size:4rem;color:rgba(184,151,58,.05);
+  font-weight:700;position:absolute;top:.5rem;right:1.2rem;line-height:1;pointer-events:none;
+}
+.svc-icon{width:40px;height:40px;color:var(--gold);margin-bottom:1.5rem;flex-shrink:0;}
+.svc-icon svg{width:100%;height:100%;stroke-width:1.2;}
+.svc-name{font-family:var(--font-head);font-size:1.05rem;color:var(--w);margin-bottom:.5rem;font-weight:400;}
+.svc-desc{font-size:12px;color:var(--wg);line-height:1.8;margin-bottom:1.5rem;font-weight:300;}
+.svc-price{font-size:13px;color:var(--gold2);border-top:1px solid rgba(184,151,58,.12);padding-top:.9rem;letter-spacing:.5px;}
+
+/* ─── TEAM ───────────────────────────────────────────── */
+.team-section{background:var(--d1);padding:clamp(4rem,8vw,6rem) clamp(1.5rem,4vw,3rem);}
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.barber-card{
+  background:var(--d2);border:1px solid rgba(184,151,58,.08);
+  overflow:hidden;transition:border-color var(--transition),transform var(--transition);
+}
+.barber-card:hover{border-color:rgba(184,151,58,.3);transform:translateY(-4px);}
+.barber-photo{
+  height:260px;position:relative;background:var(--d3);overflow:hidden;
+}
+.barber-photo .img-zone{height:100%;}
+.barber-photo .upload-hint{bottom:1rem;right:1rem;}
+.barber-photo-placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:var(--d3);z-index:0;
+}
+.barber-photo .img-zone img{z-index:1;}
+.barber-info{padding:1.5rem 1.5rem 1.75rem;}
+.barber-name{font-family:var(--font-head);font-size:1rem;color:var(--w);margin-bottom:.3rem;font-weight:400;}
+.barber-role{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--wg);margin-bottom:1rem;}
+.barber-badge{
+  display:inline-block;font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 10px;border:1px solid rgba(184,151,58,.2);color:var(--gold);
+}
+.barber-divider{height:1px;background:rgba(184,151,58,.07);margin:1rem 0;}
+
+/* ─── BOOKING ────────────────────────────────────────── */
+.booking-section{display:grid;grid-template-columns:1fr 1fr;min-height:60vh;}
+.booking-left{
+  background:var(--d2);padding:clamp(3rem,7vw,5rem) clamp(1.5rem,5vw,4rem);
+  display:flex;flex-direction:column;justify-content:center;gap:1.5rem;
+}
+.info-block{border:1px solid rgba(184,151,58,.12);padding:1.25rem 1.5rem;}
+.info-block+.info-block{border-top:none;}
+.info-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.info-val{font-size:13px;color:var(--wm);}
+.booking-right{
+  background:var(--d3);padding:clamp(3rem,7vw,5rem) clamp(1.5rem,5vw,3.5rem);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.form-note{font-size:12px;color:var(--wg);margin-bottom:2rem;line-height:1.7;}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:1.2rem;}
+.fg label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+.fg input,.fg select,.fg textarea{
+  background:transparent;border:none;border-bottom:1px solid rgba(184,151,58,.18);
+  color:var(--w);padding:10px 0;font-family:var(--font-body);font-size:13px;
+  outline:none;transition:border-color var(--transition);-webkit-appearance:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-bottom-color:var(--gold);}
+.fg select option{background:var(--d3);color:var(--w);}
+.fg textarea{resize:vertical;min-height:70px;border:1px solid rgba(184,151,58,.15);padding:10px;margin-top:2px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.success-msg{
+  display:none;text-align:center;padding:2.5rem 1.5rem;
+  border:1px solid rgba(184,151,58,.18);
+}
+.success-title{font-family:var(--font-head);font-size:1.3rem;color:var(--gold2);margin-bottom:.5rem;font-style:italic;}
+.success-sub{font-size:13px;color:var(--wg);line-height:1.7;margin-bottom:1.5rem;}
+
+/* ─── LOCATION ───────────────────────────────────────── */
+.location-section{background:var(--d0);padding:clamp(4rem,8vw,6rem) clamp(1.5rem,4vw,3rem);}
+.location-inner{display:grid;grid-template-columns:1fr 1.8fr;gap:3rem;max-width:1000px;margin:3rem auto 0;}
+.loc-title{font-family:var(--font-head);font-size:1.1rem;color:var(--w);margin-bottom:1.75rem;font-weight:400;}
+.loc-item{display:flex;gap:12px;margin-bottom:1.5rem;font-size:13px;color:var(--wm);line-height:1.7;align-items:flex-start;}
+.loc-item-icon{color:var(--gold);flex-shrink:0;margin-top:2px;}
+.loc-item-icon svg{width:16px;height:16px;stroke-width:1.5;}
+.map-wrap{border:1px solid rgba(184,151,58,.12);overflow:hidden;}
+.map-wrap iframe{display:block;width:100%;height:340px;border:none;filter:grayscale(55%) brightness(.75) contrast(1.1);}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer{background:var(--d0);border-top:1px solid rgba(184,151,58,.08);padding:clamp(3rem,6vw,4rem) clamp(1.5rem,4vw,3rem) 2rem;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(184,151,58,.06);margin-bottom:2rem;}
+.footer-logo{font-family:var(--font-head);font-size:17px;color:var(--gold2);letter-spacing:4px;text-transform:uppercase;margin-bottom:.8rem;}
+.footer-tagline{font-size:12px;color:var(--wg);line-height:1.8;font-weight:300;max-width:260px;}
+.footer-col-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.footer-col a,.footer-col p{display:block;font-size:12px;color:var(--wg);margin-bottom:.5rem;line-height:1.7;cursor:pointer;transition:color var(--transition);}
+.footer-col a:hover{color:var(--gold2);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;}
+.footer-copy{font-size:10px;color:var(--ws);letter-spacing:1px;}
+.rating-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--wg);}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .team-grid{grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem;}
+  .footer-top>:first-child{grid-column:1/-1;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .nav-burger{display:block;}
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-right{min-height:52vw;}
+  .hero-left{padding:2.5rem 1.5rem;}
+  .hero-stats{flex-wrap:wrap;gap:.5rem;}
+  .about-section{grid-template-columns:1fr;}
+  .about-visual{min-height:280px;}
+  .about-text{padding:2.5rem 1.5rem;}
+  .services-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:repeat(2,1fr);gap:1rem;}
+  .booking-section{grid-template-columns:1fr;}
+  .booking-left{padding:2.5rem 1.5rem;}
+  .booking-right{padding:2.5rem 1.5rem;}
+  .location-inner{grid-template-columns:1fr;gap:2rem;}
+  .footer-top{grid-template-columns:1fr;gap:2rem;}
+  .frow{grid-template-columns:1fr;}
+  .services-head{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2.4rem;}
+  .team-grid{grid-template-columns:1fr;gap:1rem;}
+  .barber-card{display:grid;grid-template-columns:140px 1fr;}
+  .barber-photo{height:auto;min-height:180px;}
+  .about-metrics{gap:1rem;}
+  .metric{padding-right:1rem;margin-right:1rem;}
+  .hero-cta{flex-direction:column;}
+  .btn-gold,.btn-outline{width:100%;justify-content:center;}
+}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#" class="nav-logo">
-    <div class="nav-logo-icon"></div>
-    <span class="nav-logo-text">PIXEL</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">Tentang</a></li>
-    <li><a href="#services">Layanan</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#branches">Cabang</a></li>
-    <li><a href="#membership">Membership</a></li>
-    <li><a href="#branches" class="nav-cta" onclick="openBooking()">Booking</a></li>
-  </ul>
-  <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()">
-    <span></span><span></span><span></span>
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">PAP Level UP</div>
+  <div class="nav-links">
+    <a onclick="g('about')">Tentang</a>
+    <a onclick="g('services')">Layanan</a>
+    <a onclick="g('team')">Tim</a>
+    <a onclick="g('location')">Lokasi</a>
+    <button class="nav-book" onclick="g('booking')">Booking</button>
   </div>
+  <button class="nav-burger" onclick="toggleMenu()" aria-label="Menu">
+    <i data-lucide="menu" style="width:22px;height:22px;"></i>
+  </button>
 </nav>
-
-<!-- MOBILE NAV -->
-<div class="mobile-nav" id="mobileNav">
-  <a href="#about" onclick="closeMobileNav()">Tentang</a>
-  <a href="#services" onclick="closeMobileNav()">Layanan</a>
-  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
-  <a href="#branches" onclick="closeMobileNav()">Cabang</a>
-  <a href="#membership" onclick="closeMobileNav()">Membership</a>
-  <a href="#" onclick="openBooking(); closeMobileNav();" style="color: var(--green); font-weight: 600;">Booking Sekarang</a>
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="g('about');toggleMenu()">Tentang</a>
+  <a onclick="g('services');toggleMenu()">Layanan</a>
+  <a onclick="g('team');toggleMenu()">Tim Barber</a>
+  <a onclick="g('location');toggleMenu()">Lokasi</a>
+  <a onclick="g('booking');toggleMenu()">Booking Online</a>
 </div>
 
-<!-- HERO -->
+<!-- ── HERO ──────────────────────────────────────────── -->
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-image-container">
-    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=80" alt="Pixel Barbershop Interior">
-    <div class="hero-image-overlay"></div>
-  </div>
-  <div class="hero-content container">
-    <div class="hero-badge">
-      <span></span>
-      Buka Setiap Hari 10.00 – 22.00
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-tag">
+      <i data-lucide="map-pin" style="width:12px;height:12px;"></i>
+      Sukahati, Cibinong — Kabupaten Bogor
     </div>
-    <p class="hero-tagline">Impeccable · Artisan · Refined</p>
-    <h1 class="hero-title">
-      PIXEL<br><span class="accent">BARBER</span><br>SHOP
-    </h1>
-    <p class="hero-desc">
-      Barbershop premium dengan konsep modern minimalis. Lebih dari 16 cabang tersebar di Bogor, Sukabumi, Cianjur, Depok, dan Malang — siap memberikan pengalaman grooming terbaik.
-    </p>
-    <div class="hero-actions">
-      <a href="#branches" class="btn-primary" onclick="event.preventDefault(); openBooking();">
-        <i class="fas fa-calendar-check"></i>
+    <h1>Level Up<br><em>Your Style.</em></h1>
+    <p class="hero-sub">PAP Level UP Barbershop</p>
+    <p class="hero-body">Pengalaman grooming premium dengan sentuhan maskulin dan elegan. Dipercaya pelanggan setia di Cibinong dan sekitarnya.</p>
+    <div class="hero-cta">
+      <button class="btn-gold" onclick="g('booking')">
+        <i data-lucide="calendar-check" style="width:14px;height:14px;"></i>
         Booking Sekarang
-      </a>
-      <a href="#branches" class="btn-secondary">
-        <i class="fas fa-map-marker-alt"></i>
-        Lihat Cabang
-      </a>
+      </button>
+      <button class="btn-outline" onclick="g('services')">
+        <i data-lucide="scissors" style="width:14px;height:14px;"></i>
+        Lihat Layanan
+      </button>
     </div>
     <div class="hero-stats">
-      <div>
-        <div class="hero-stat-num">16+</div>
-        <div class="hero-stat-label">Cabang</div>
+      <div class="stat">
+        <div class="stat-num">5.0</div>
+        <div class="stat-label">Rating Google</div>
       </div>
-      <div>
-        <div class="hero-stat-num">5K+</div>
-        <div class="hero-stat-label">Pelanggan</div>
+      <div class="stat">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Expert Barber</div>
       </div>
-      <div>
-        <div class="hero-stat-num">5★</div>
-        <div class="hero-stat-label">Rating</div>
+      <div class="stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Layanan</div>
       </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="img-zone">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=85&fit=crop" alt="PAP Level UP Barbershop"/>
+      <div class="img-zone-overlay"></div>
     </div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-strip">
-  <div class="marquee-track" id="marqueeTrack"></div>
+<!-- ── MARQUEE ────────────────────────────────────────── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee"></div>
 </div>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="container about-grid">
-    <div class="about-image-stack">
-      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="Barber at work" class="about-img-main">
-      <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&q=80" alt="Barbershop detail" class="about-img-secondary">
-      <div class="about-badge-float">
-        <strong>#1</strong>
-        Barbershop<br>di Sukabumi
+<!-- ── ABOUT ──────────────────────────────────────────── -->
+<section class="about-section" id="about">
+  <div class="about-visual">
+    <div class="img-zone">
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=85&fit=crop" alt="Interior PAP Level UP Barbershop"/>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Home of Gentleman</span></div>
+    <h2 class="section-title">Bukan Sekadar<br><em>Tempat Cukur.</em></h2>
+    <p class="section-body">PAP Level UP Barbershop hadir untuk pria yang menghargai detail. Setiap potongan dikerjakan dengan presisi, setiap sesi adalah ritual kepercayaan diri.<br><br>Berlokasi di Sukahati, Cibinong menajadi pilihan utama pria Bogor yang menginginkan standar grooming premium.</p>
+    <div class="about-metrics">
+      <div class="metric">
+        <div class="metric-num">5.0</div>
+        <div class="metric-label">Rating Google</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">4+</div>
+        <div class="metric-label">Expert Barber</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">10:00</div>
+        <div class="metric-label">Buka Tiap Hari</div>
       </div>
     </div>
+    <button class="btn-outline" onclick="g('booking')">
+      <i data-lucide="calendar" style="width:14px;height:14px;"></i>
+      Buat Janji Sekarang
+    </button>
+  </div>
+</section>
+
+<!-- ── SERVICES ───────────────────────────────────────── -->
+<section class="services-section" id="services">
+  <div class="services-head">
     <div>
-      <div class="section-label">// Tentang Kami</div>
-      <h2 class="section-title">BUKAN SEKADAR CUKUR BIASA</h2>
-      <p class="section-desc">
-        Pixel Barbershop lahir dari visi sederhana: memberikan pengalaman grooming premium yang terjangkau bagi setiap pria. Dengan desain interior modern minimalis, barber berpengalaman, dan standar pelayanan kelas nasional.
-      </p>
-      <div class="about-features">
-        <div class="about-feature">
-          <div class="about-feature-icon"><i class="fas fa-snowflake"></i></div>
-          <div class="about-feature-text">
-            <h4>Ruang Full AC</h4>
-            <p>Nyaman dan sejuk sepanjang sesi</p>
-          </div>
-        </div>
-        <div class="about-feature">
-          <div class="about-feature-icon"><i class="fas fa-wifi"></i></div>
-          <div class="about-feature-text">
-            <h4>Free WiFi</h4>
-            <p>Tetap terhubung selama menunggu</p>
-          </div>
-        </div>
-        <div class="about-feature">
-          <div class="about-feature-icon"><i class="fas fa-coffee"></i></div>
-          <div class="about-feature-text">
-            <h4>Free Drink</h4>
-            <p>Minuman gratis untuk setiap tamu</p>
-          </div>
-        </div>
-        <div class="about-feature">
-          <div class="about-feature-icon"><i class="fas fa-medal"></i></div>
-          <div class="about-feature-text">
-            <h4>Barber Terlatih</h4>
-            <p>Standar profesional kelas nasional</p>
-          </div>
-        </div>
-      </div>
+      <div class="eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">What We Offer</span></div>
+      <h2 class="section-title" style="margin-bottom:0;">Menu <em>Layanan</em></h2>
     </div>
+    <button class="btn-outline" onclick="g('booking')">
+      <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+      Booking Sekarang
+    </button>
+  </div>
+  <div class="services-grid">
+
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <!-- ICON: ganti data-lucide dengan nama icon lain dari lucide.dev -->
+      <div class="svc-icon"><i data-lucide="scissors"></i></div>
+      <div class="svc-name">REGULER CUT</div>
+      <div class="svc-desc">Potong rambut presisi. Bersih, rapi, dan sesuai karakter wajahmu.</div>
+      <div class="svc-price">Rp 40.000</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <!-- ICON: contoh lain: data-lucide="zap" / "star" / "wind" -->
+      <div class="svc-icon"><i data-lucide="sparkles"></i></div>
+      <div class="svc-name">PREMIUM CUT</div>
+      <div class="svc-desc">Haircut + Shampoo</div>
+      <div class="svc-price">Rp 50.000</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-icon"><i data-lucide="gem"></i></div>
+      <div class="svc-name">GOLD CUT</div>
+      <div class="svc-desc">Haircut + Shampoo + Hairtonic + Pijat + Styling. Pengalaman grooming lengkap.</div>
+      <div class="svc-price">Rp 60.000</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <div class="svc-icon"><i data-lucide="palette"></i></div>
+      <div class="svc-name">Hair Coloring</div>
+      <div class="svc-desc">Pewarnaan full atau highlight dengan barberman berpengalaman.</div>
+      <div class="svc-price">Mulai Rp 100.000-250.000</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-num">05</div>
+      <div class="svc-icon"><i data-lucide="scissors"></i></div>
+      <div class="svc-name">FEMALE CUT</div>
+      <div class="svc-desc">Haircut khusus untuk wanita.</div>
+      <div class="svc-price">Rp 100.000</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-num">06</div>
+      <div class="svc-icon"><i data-lucide="waves"></i></div>
+      <div class="svc-name">Perming</div>
+      <div class="svc-desc">Styling rambut permanen mengikuti tren terkini.</div>
+      <div class="svc-price">Mulai Rp 200.000</div>
+    </div>
+
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="services" id="services">
-  <div class="container">
-    <div class="services-header">
-      <div>
-        <div class="section-label">// Layanan</div>
-        <h2 class="section-title">PILIHAN LAYANAN</h2>
-      </div>
-      <p class="section-desc">Dari potong rambut klasik hingga grooming lengkap — semua tersedia dengan standar premium.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-cut"></i></div>
-        <div class="service-name">HAIRCUT</div>
-        <p class="service-desc">Potong rambut presisi dengan konsultasi gaya. Cocok untuk semua tipe rambut dan wajah.</p>
-        <div class="service-price">Mulai Rp 40.000</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-razor"></i></div>
-        <div class="service-name">SHAVE</div>
-        <p class="service-desc">Cukur janggut & kumis dengan straight razor. Termasuk hot towel treatment untuk hasil maksimal.</p>
-        <div class="service-price">Mulai Rp 25.000</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-star"></i></div>
-        <div class="service-name">COMBO</div>
-        <p class="service-desc">Paket haircut + shave sekaligus. Solusi lengkap untuk penampilan terbaik dari ujung kepala hingga wajah.</p>
-        <div class="service-price">Mulai Rp 60.000</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-spa"></i></div>
-        <div class="service-name">HAIR SPA</div>
-        <p class="service-desc">Perawatan rambut mendalam dengan treatment keramas + pijat kepala yang menenangkan.</p>
-        <div class="service-price">Mulai Rp 35.000</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-palette"></i></div>
-        <div class="service-name">COLORING</div>
-        <p class="service-desc">Pewarnaan rambut dengan produk berkualitas. Ekspresikan karakter lewat warna yang kamu inginkan.</p>
-        <div class="service-price">Mulai Rp 80.000</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-crown"></i></div>
-        <div class="service-name">PREMIUM</div>
-        <p class="service-desc">Paket grooming lengkap premium: haircut + shave + hair spa + styling. Pengalaman barbershop terbaik.</p>
-        <div class="service-price">Mulai Rp 120.000</div>
-      </div>
-    </div>
+<!-- ── TEAM ───────────────────────────────────────────── -->
+<section class="team-section" id="team">
+  <div class="eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Our Barbers</span></div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:.5rem;flex-wrap:wrap;gap:1rem;">
+    <h2 class="section-title">Tim <em>Barberman</em> Kami</h2>
   </div>
-</section>
+  <div class="team-grid">
 
-<!-- GALLERY -->
-<section class="gallery" id="gallery">
-  <div class="container">
-    <div class="gallery-header">
-      <div class="section-label">// Gallery</div>
-      <h2 class="section-title">LIHAT HASILNYA</h2>
-    </div>
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=700&q=80" alt="Barbershop interior">
-        <div class="gallery-overlay"></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&q=80" alt="Haircut result">
-        <div class="gallery-overlay"></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1593702289931-7d28b69a6d2e?w=400&q=80" alt="Barber tools">
-        <div class="gallery-overlay"></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=80" alt="Barbershop chair">
-        <div class="gallery-overlay"></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1512864084360-7c0c4d1d4e19?w=400&q=80" alt="Hair styling">
-        <div class="gallery-overlay"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BRANCHES -->
-<section class="branches" id="branches">
-  <div class="container">
-    <div class="branches-header">
-      <div class="section-label">// Cabang Kami</div>
-      <h2 class="section-title">TEMUKAN PIXEL TERDEKAT</h2>
-      <p class="section-desc" style="margin-top:0.5rem;">Lebih dari 16 cabang di 5 kota. Pilih cabang favoritmu dan booking langsung.</p>
-    </div>
-    <div class="branches-filter">
-      <button class="filter-btn active" onclick="filterBranches('all', this)">Semua</button>
-      <button class="filter-btn" onclick="filterBranches('bogor', this)">Bogor</button>
-      <button class="filter-btn" onclick="filterBranches('sukabumi', this)">Sukabumi</button>
-      <button class="filter-btn" onclick="filterBranches('cianjur', this)">Cianjur</button>
-      <button class="filter-btn" onclick="filterBranches('malang', this)">Malang</button>
-      <button class="filter-btn" onclick="filterBranches('depok', this)">Depok</button>
-    </div>
-    <div class="branches-grid" id="branchesGrid"></div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="testimonials" id="testimonials">
-  <div class="container">
-    <div class="testi-header">
-      <div class="section-label">// Testimoni</div>
-      <h2 class="section-title">KATA PELANGGAN</h2>
-    </div>
-    <div class="testi-grid">
-      <div class="testi-card">
-        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-        <p class="testi-text">"Baru pertama kali ke Pixel tapi langsung jadi langganan. Barbernya ngerti banget style yang gue mau, hasilnya rapi dan clean. Tempatnya juga nyaman banget, AC-nya dingin, dapat minum gratis pula!"</p>
-        <div class="testi-author">
-          <div class="testi-avatar">RD</div>
-          <div><div class="testi-name">Ridwan D.</div><div class="testi-loc">Pixel Bogor Ciomas</div></div>
+    <!-- Barber 1 -->
+    <div class="barber-card">
+      <div class="barber-photo">
+        <div class="img-zone">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=85&fit=crop&crop=face,top" alt="Pak Andi - Head Barber"/>
         </div>
       </div>
-      <div class="testi-card">
-        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-        <p class="testi-text">"Harga terjangkau tapi kualitas setara barbershop premium. Udah 6 bulan rutin ke Pixel Sukabumi cabang Sudirman. Barbernya profesional, hasilnya selalu konsisten. Highly recommended!"</p>
-        <div class="testi-author">
-          <div class="testi-avatar">AF</div>
-          <div><div class="testi-name">Agung F.</div><div class="testi-loc">Pixel Sukabumi Sudirman</div></div>
-        </div>
-      </div>
-      <div class="testi-card">
-        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-        <p class="testi-text">"Booking lewat WA gampang banget, antrian teratur, ga perlu nungguin lama. Interior tokonya keren, bersih, dan modern. Pokoknya Pixel beda dari barbershop biasa — ini pengalaman cukur yang beneran premium!"</p>
-        <div class="testi-author">
-          <div class="testi-avatar">YP</div>
-          <div><div class="testi-name">Yusuf P.</div><div class="testi-loc">Pixel Cianjur</div></div>
-        </div>
+      <div class="barber-info">
+        <div class="barber-name">Pak Andi</div>
+        <div class="barber-role">Head Barber</div>
+        <div class="barber-divider"></div>
+        <div class="barber-badge">10+ Tahun Pengalaman</div>
       </div>
     </div>
+
+    <!-- Barber 2 -->
+    <div class="barber-card">
+      <div class="barber-photo">
+        <div class="img-zone">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=85&fit=crop&crop=face,top" alt="Rizky - Senior Barber"/>
+        </div>
+      </div>
+      <div class="barber-info">
+        <div class="barber-name">Rizky</div>
+        <div class="barber-role">Senior Barber</div>
+        <div class="barber-divider"></div>
+        <div class="barber-badge">Fade Specialist</div>
+      </div>
+    </div>
+
+    <!-- Barber 3 -->
+    <div class="barber-card">
+      <div class="barber-photo">
+        <div class="img-zone">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=85&fit=crop&crop=face,top" alt="Deni - Color Expert"/>
+        </div>
+      </div>
+      <div class="barber-info">
+        <div class="barber-name">Deni</div>
+        <div class="barber-role">Barber</div>
+        <div class="barber-divider"></div>
+        <div class="barber-badge">Color Expert</div>
+      </div>
+    </div>
+
+    <!-- Barber 4 -->
+    <div class="barber-card">
+      <div class="barber-photo">
+        <div class="img-zone">
+          <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=600&q=85&fit=crop&crop=face,top" alt="Farel - Skin Fade Pro"/>
+        </div>
+      </div>
+      <div class="barber-info">
+        <div class="barber-name">Farel</div>
+        <div class="barber-role">Barber</div>
+        <div class="barber-divider"></div>
+        <div class="barber-badge">Skin Fade Pro</div>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<!-- MEMBERSHIP -->
-<section class="membership" id="membership">
-  <div class="container membership-inner">
+<!-- ── BOOKING ─────────────────────────────────────────── -->
+<section class="booking-section" id="booking">
+  <div class="booking-left">
+    <div class="eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Reserve Your Seat</span></div>
+    <h2 class="section-title">Booking <em>Online</em></h2>
+    <p class="section-body">Isi form dan kamu langsung diarahkan ke WhatsApp kami untuk konfirmasi jadwal. Cepat, mudah, tanpa antre.</p>
     <div>
-      <div class="section-label">// Member Program</div>
-      <h2 class="section-title">JADI MEMBER PIXEL</h2>
-      <p class="section-desc">Daftar member dan nikmati cashback serta berbagai keuntungan eksklusif di semua cabang Pixel Barbershop.</p>
-      <ul class="membership-perks">
-        <li><i class="fas fa-check-circle"></i> Cashback 10% untuk setiap kunjungan</li>
-        <li><i class="fas fa-check-circle"></i> Pendaftaran gratis — tanpa biaya apapun</li>
-        <li><i class="fas fa-check-circle"></i> Berlaku di seluruh cabang Pixel</li>
-        <li><i class="fas fa-check-circle"></i> Notifikasi promo eksklusif member</li>
-        <li><i class="fas fa-check-circle"></i> Prioritas booking di jam sibuk</li>
-        <li><i class="fas fa-check-circle"></i> Hadiah ulang tahun spesial</li>
-      </ul>
-    </div>
-    <div class="membership-card">
-      <div class="section-label">Member Card</div>
-      <div class="membership-price">GRATIS</div>
-      <div class="membership-period">Pendaftaran · Selamanya</div>
-      <ul class="membership-card-features">
-        <li><i class="fas fa-circle"></i> Cashback 10% setiap potong</li>
-        <li><i class="fas fa-circle"></i> Free drink priority</li>
-        <li><i class="fas fa-circle"></i> Early booking access</li>
-        <li><i class="fas fa-circle"></i> Birthday reward</li>
-        <li><i class="fas fa-circle"></i> Semua cabang Pixel</li>
-      </ul>
-      <a href="https://wa.me/6281234567890?text=Halo%20Pixel%20Barbershop!%20Saya%20ingin%20daftar%20member%20Pixel." target="_blank" class="btn-primary" style="justify-content:center; display:flex;">
-        <i class="fab fa-whatsapp"></i>
-        Daftar Member Sekarang
-      </a>
+      <div class="info-block">
+        <div class="info-label"><i data-lucide="clock" style="width:10px;height:10px;vertical-align:middle;margin-right:4px;"></i>Jam Operasional</div>
+        <div class="info-val">Setiap hari, 10:00 — 21:00</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><i data-lucide="smartphone" style="width:10px;height:10px;vertical-align:middle;margin-right:4px;"></i>WhatsApp</div>
+        <div class="info-val">0813-1609-1504</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label"><i data-lucide="map-pin" style="width:10px;height:10px;vertical-align:middle;margin-right:4px;"></i>Lokasi</div>
+        <div class="info-val">Jl. Raya Sukahati No.A5, Cibinong, Bogor</div>
+      </div>
     </div>
   </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="#" class="nav-logo" style="text-decoration:none; display:inline-flex; margin-bottom:0.5rem;">
-        <div class="nav-logo-icon"></div>
-        <span class="nav-logo-text" style="margin-left:10px;">PIXEL</span>
-      </a>
-      <p>Barbershop premium dengan konsep modern minimalis. Impeccable • Artisan • Refined.</p>
-      <div class="footer-socials">
-        <a href="https://instagram.com/pixelbarber.id" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
-        <a href="https://tiktok.com/@pixelbarbershop" target="_blank" class="social-btn"><i class="fab fa-tiktok"></i></a>
-        <a href="https://wa.me/6281234567890" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+  <div class="booking-right">
+    <div id="bform">
+      <p class="form-note">Lengkapi form berikut — pesan akan otomatis dikirim ke WhatsApp kami.</p>
+      <div class="frow">
+        <div class="fg"><label>Nama Lengkap</label><input id="nama" type="text" placeholder="Nama kamu..."/></div>
+        <div class="fg"><label>No. WhatsApp</label><input id="nohp" type="text" placeholder="08xx..."/></div>
       </div>
-    </div>
-    <div class="footer-col">
-      <h4>Navigasi</h4>
-      <ul>
-        <li><a href="#about"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Tentang</a></li>
-        <li><a href="#services"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Layanan</a></li>
-        <li><a href="#gallery"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Gallery</a></li>
-        <li><a href="#branches"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Cabang</a></li>
-        <li><a href="#membership"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Membership</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Kota</h4>
-      <ul>
-        <li><a href="#"><i class="fas fa-map-pin" style="font-size:0.6rem; color:var(--green);"></i> Bogor</a></li>
-        <li><a href="#"><i class="fas fa-map-pin" style="font-size:0.6rem; color:var(--green);"></i> Sukabumi</a></li>
-        <li><a href="#"><i class="fas fa-map-pin" style="font-size:0.6rem; color:var(--green);"></i> Cianjur</a></li>
-        <li><a href="#"><i class="fas fa-map-pin" style="font-size:0.6rem; color:var(--green);"></i> Depok</a></li>
-        <li><a href="#"><i class="fas fa-map-pin" style="font-size:0.6rem; color:var(--green);"></i> Malang</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Kontak</h4>
-      <ul>
-        <li><a href="https://instagram.com/pixelbarber.id" target="_blank"><i class="fab fa-instagram" style="color:var(--green);"></i> @pixelbarber.id</a></li>
-        <li><a href="https://tiktok.com/@pixelbarbershop" target="_blank"><i class="fab fa-tiktok" style="color:var(--green);"></i> @pixelbarbershop</a></li>
-        <li><a href="#"><i class="fas fa-clock" style="color:var(--green); font-size:0.7rem;"></i> Buka 10.00–22.00</a></li>
-        <li><a href="#" onclick="openBooking()"><i class="fas fa-calendar" style="color:var(--green); font-size:0.7rem;"></i> Booking Online</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2025 Pixel Barbershop. All rights reserved.</p>
-    <div class="footer-tagline">IMPECCABLE · ARTISAN · REFINED</div>
-  </div>
-</footer>
-
-<!-- FLOATING BOOK BUTTON -->
-<a class="float-book" onclick="openBooking()">
-  <i class="fas fa-calendar-check"></i>
-  Book Sekarang
-</a>
-
-<!-- BOOKING MODAL -->
-<div class="modal-overlay" id="bookingModal">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title">BOOKING</div>
-      <button class="modal-close" onclick="closeBooking()"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body">
-      <div id="selectedBranchInfo" class="selected-branch-info" style="display:none;">
-        <i class="fas fa-map-marker-alt"></i>
-        <span id="selectedBranchText"></span>
+      <div class="frow">
+        <div class="fg"><label>Tanggal</label><input id="tanggal" type="date"/></div>
+        <div class="fg"><label>Jam</label>
+          <select id="jam">
+            <option value="">Pilih jam...</option>
+            <option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option>
+            <option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option>
+            <option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option>
+            <option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option>
+            <option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option>
+          </select>
+        </div>
       </div>
-
-      <div class="form-group">
-        <label class="form-label">Nama Lengkap</label>
-        <input type="text" class="form-control" id="bookName" placeholder="Masukkan nama kamu">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Nomor WhatsApp</label>
-        <input type="text" class="form-control" id="bookPhone" placeholder="08xx-xxxx-xxxx">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Pilih Cabang</label>
-        <select class="form-control" id="bookBranch" onchange="updateBarbers()">
-          <option value="">— Pilih Cabang —</option>
-          <option value="bogor-ciomas">Bogor — Ciomas</option>
-          <option value="bogor-cimanggu">Bogor — Cimanggu</option>
-          <option value="bogor-bojonggede">Bogor — Bojonggede</option>
-          <option value="sukabumi-ciaul">Sukabumi — Ciaul</option>
-          <option value="sukabumi-sudirman">Sukabumi — Sudirman</option>
-          <option value="sukabumi-cisaat">Sukabumi — Cisaat</option>
-          <option value="sukabumi-cicurug">Sukabumi — Cicurug</option>
-          <option value="sukabumi-palabuhanratu">Sukabumi — Palabuhanratu</option>
-          <option value="sukabumi-cipanengah">Sukabumi — Cipanengah</option>
-          <option value="cianjur-bypass">Cianjur — Bypass</option>
-          <option value="cianjur-cipanas">Cianjur — Cipanas</option>
-          <option value="cianjur-ciranjang">Cianjur — Ciranjang</option>
-          <option value="depok">Depok</option>
-          <option value="malang">Malang</option>
+      <div class="fg"><label>Barber (Opsional)</label>
+        <select id="barber">
+          <option value="">Terserah yang tersedia</option>
+          <option>Pak Andi — Head Barber</option>
+          <option>Rizky — Fade Specialist</option>
+          <option>Deni — Color Expert</option>
+          <option>Farel — Skin Fade Pro</option>
         </select>
       </div>
-
-      <div class="form-group" id="barberGroup" style="display:none;">
-        <label class="form-label">Pilih Barber</label>
-        <div class="barber-selector" id="barberSelector"></div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Layanan</label>
-        <select class="form-control" id="bookService">
-          <option value="">— Pilih Layanan —</option>
-          <option value="Haircut">Haircut — Rp 40.000</option>
-          <option value="Shave">Shave — Rp 25.000</option>
-          <option value="Combo Haircut + Shave">Combo Haircut + Shave — Rp 60.000</option>
-          <option value="Hair Spa">Hair Spa — Rp 35.000</option>
-          <option value="Coloring">Coloring — Rp 80.000</option>
-          <option value="Paket Premium">Paket Premium — Rp 120.000</option>
+      <div class="fg"><label>Layanan</label>
+        <select id="layanan">
+          <option value="">Pilih layanan...</option>
+          <option>REGULER CUT — Rp 40.000</option>
+          <option>PREMIUM CUT — Rp 50.000</option>
+          <option>GOLD CUT — Rp 60.000</option>
+          <option>FEMALE CUT — Rp 100.000</option>
+          <option>HAIR COLOUR — Mulai Rp 100.000</option>
+          <option>SMOOTHING — Rp 200.000</option>
+          <option>PERMING — Rp 200.000</option>
         </select>
       </div>
-
-      <div class="form-group">
-        <label class="form-label">Tanggal & Waktu</label>
-        <input type="datetime-local" class="form-control" id="bookDate">
+      <div class="fg"><label>Catatan</label>
+        <textarea id="catatan" placeholder="Gaya yang diinginkan, referensi, dll..."></textarea>
       </div>
-
-      <button class="wa-btn" onclick="submitBooking()">
-        <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
+      <button class="btn-gold" style="width:100%;padding:15px;justify-content:center;" onclick="kirimWA()">
+        <i data-lucide="send" style="width:14px;height:14px;"></i>
         Konfirmasi via WhatsApp
       </button>
     </div>
+    <div class="success-msg" id="smsg">
+      <div class="success-title">Booking Terkirim</div>
+      <p class="success-sub">WhatsApp kami sedang dibuka dengan detail booking kamu. Tim kami akan segera konfirmasi jadwal.</p>
+      <button class="btn-outline" id="retry" style="font-size:10px;">
+        <i data-lucide="external-link" style="width:13px;height:13px;"></i>
+        Buka WhatsApp Lagi
+      </button>
+    </div>
   </div>
-</div>
+</section>
 
-<script>
-const branches = [
-  { id: 'bogor-ciomas', city: 'bogor', name: 'Ciomas', area: 'Bogor', address: 'Jl. Raya Ciomas, Bogor', hours: '10.00 – 22.00', barbers: ['Reza', 'Dimas', 'Fajar'] },
-  { id: 'bogor-cimanggu', city: 'bogor', name: 'Cimanggu', area: 'Bogor', address: 'Jl. Raya Taman Cimanggu No.20, Tanah Sareal, Bogor', hours: '10.00 – 22.00', barbers: ['Aldi', 'Bima', 'Rizky'] },
-  { id: 'bogor-bojonggede', city: 'bogor', name: 'Bojonggede', area: 'Bogor', address: 'Jl. Abdul Halim Blok CH No.12, Kedung Waringin, Bojonggede', hours: '10.00 – 22.00', barbers: ['Hendra', 'Taufik'] },
-  { id: 'sukabumi-ciaul', city: 'sukabumi', name: 'Ciaul', area: 'Sukabumi', address: 'Jl. R.A. Kosasih No.278, Subangjaya, Sukabumi', hours: '10.00 – 22.00', barbers: ['Bagas', 'Irfan', 'Wahyu'] },
-  { id: 'sukabumi-sudirman', city: 'sukabumi', name: 'Sudirman', area: 'Sukabumi', address: 'Jl. Sudirman, Sukabumi', hours: '10.00 – 22.00', barbers: ['Arif', 'Dani'] },
-  { id: 'sukabumi-cisaat', city: 'sukabumi', name: 'Cisaat', area: 'Sukabumi', address: 'Jl. Raya Cisaat, Sukabumi', hours: '10.00 – 22.00', barbers: ['Gilang', 'Hadi'] },
-  { id: 'sukabumi-cicurug', city: 'sukabumi', name: 'Cicurug', area: 'Sukabumi', address: 'Jl. Raya Cicurug, Sukabumi', hours: '10.00 – 22.00', barbers: ['Jaka', 'Lutfi'] },
-  { id: 'sukabumi-palabuhanratu', city: 'sukabumi', name: 'Palabuhanratu', area: 'Sukabumi', address: 'Jl. Raya Palabuhanratu, Sukabumi', hours: '10.00 – 22.00', barbers: ['Nanda', 'Oka'] },
-  { id: 'sukabumi-cipanengah', city: 'sukabumi', name: 'Cipanengah', area: 'Sukabumi', address: 'Jl. Pelabuhan II, Dayeuhluhur, Warudoyong, Sukabumi', hours: '10.00 – 22.00', barbers: ['Putra', 'Qori'] },
-  { id: 'cianjur-bypass', city: 'cianjur', name: 'Bypass', area: 'Cianjur', address: 'Jl. Raya Bypass, Cianjur', hours: '10.00 – 22.00', barbers: ['Rafli', 'Sandi', 'Tomi'] },
-  { id: 'cianjur-cipanas', city: 'cianjur', name: 'Cipanas', area: 'Cianjur', address: 'Jl. Raya Cipanas, Cianjur', hours: '10.00 – 22.00', barbers: ['Umar', 'Vino'] },
-  { id: 'cianjur-ciranjang', city: 'cianjur', name: 'Ciranjang', area: 'Cianjur', address: 'Jl. Ciranjang (Sebelah Kantor POS), Cianjur', hours: '10.00 – 22.00', barbers: ['Wahyu', 'Xander'] },
-  { id: 'depok', city: 'depok', name: 'Depok', area: 'Depok', address: 'Jl. Raya Depok, Depok', hours: '10.00 – 22.00', barbers: ['Yogi', 'Zainal', 'Ario'] },
-  { id: 'malang', city: 'malang', name: 'Malang', area: 'Malang', address: 'Jl. Soekarno Hatta, Malang', hours: '10.00 – 22.00', barbers: ['Bintang', 'Cahyo', 'Daffa'] },
-];
-
-const barbersByBranch = {};
-branches.forEach(b => { barbersByBranch[b.id] = b.barbers; });
-
-let currentFilter = 'all';
-let selectedBarber = '';
-
-function renderBranches(filter) {
-  const grid = document.getElementById('branchesGrid');
-  const filtered = filter === 'all' ? branches : branches.filter(b => b.city === filter);
-  grid.innerHTML = filtered.map(b => `
-    <div class="branch-card">
-      <div class="branch-card-header">
-        <div>
-          <div class="branch-city">${b.area}</div>
-          <div class="branch-name">${b.name.toUpperCase()}</div>
-        </div>
-        <div class="branch-status"><i class="fas fa-circle"></i> Buka</div>
+<!-- ── LOCATION ────────────────────────────────────────── -->
+<section class="location-section" id="location">
+  <div style="text-align:center;">
+    <div class="eyebrow" style="justify-content:center;">
+      <div class="eyebrow-line"></div><span class="eyebrow-text">Find Us</span><div class="eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Lokasi <em>Kami</em></h2>
+  </div>
+  <div class="location-inner">
+    <div>
+      <div class="loc-title">PAP Level UP Barbershop</div>
+      <div class="loc-item">
+        <span class="loc-item-icon"><i data-lucide="map-pin"></i></span>
+        <span>Jl. Raya Sukahati No.A5, Sukahati,<br>Kec. Cibinong, Kabupaten Bogor 16913</span>
       </div>
-      <div class="branch-card-body">
-        <div class="branch-info"><i class="fas fa-map-marker-alt"></i><span>${b.address}</span></div>
-        <div class="branch-info"><i class="fas fa-clock"></i><span>${b.hours} — Setiap Hari</span></div>
-        <div class="branch-barbers">
-          <div class="branch-barbers-label">Barber Tersedia</div>
-          <div class="barber-avatars">
-            ${b.barbers.map(bar => `<div class="barber-chip"><i class="fas fa-circle"></i>${bar}</div>`).join('')}
-          </div>
-        </div>
+      <div class="loc-item">
+        <span class="loc-item-icon"><i data-lucide="clock"></i></span>
+        <span>Setiap hari — 10:00 hingga 21:00</span>
       </div>
-      <div class="branch-card-footer">
-        <a class="branch-book-btn" onclick="openBookingBranch('${b.id}', '${b.area} — ${b.name}')">
-          <i class="fas fa-calendar-check"></i> Booking Cabang Ini
-        </a>
+      <div class="loc-item">
+        <span class="loc-item-icon"><i data-lucide="phone"></i></span>
+        <span>0813-1609-1504</span>
+      </div>
+      <div class="loc-item">
+        <span class="loc-item-icon"><i data-lucide="star"></i></span>
+        <span style="color:var(--gold2);">Rating 5.0 — Google Maps</span>
+      </div>
+      <div style="margin-top:2rem;">
+        <button class="btn-outline" onclick="window.open('https://maps.google.com/?q=PAP+Level+UP+Barbershop+Cibinong+Bogor','_blank')" style="font-size:10px;">
+          <i data-lucide="navigation" style="width:13px;height:13px;"></i>
+          Buka Google Maps
+        </button>
       </div>
     </div>
-  `).join('');
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d991.33!2d106.81685499999999!3d-6.4856739!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c369124ee4d7%3A0xf64d0544fd0e27a7!2sPAP%20Level%20UP%20Barbershop!5e0!3m2!1sid!2sid!4v1682000000000"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">PAP Level UP</div>
+      <p class="footer-tagline">Barbershop premium di Sukahati, Cibinong. Grooming dengan standar tertinggi untuk pria yang menghargai penampilan.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Navigasi</div>
+      <a onclick="g('about')">Tentang Kami</a>
+      <a onclick="g('services')">Menu Layanan</a>
+      <a onclick="g('team')">Tim Barber</a>
+      <a onclick="g('booking')">Booking Online</a>
+      <a onclick="g('location')">Lokasi</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Kontak</div>
+      <p>Jl. Raya Sukahati No.A5</p>
+      <p>Cibinong, Kab. Bogor 16913</p>
+      <p style="margin-top:.5rem;">0813-1609-1504</p>
+      <p style="margin-top:.5rem;">Buka setiap hari 10:00 – 21:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">2026 PAP LEVEL UP BARBERSHOP — SUKAHATI, CIBINONG</div>
+    <div class="rating-row">
+      <!-- Stars -->
+      <i data-lucide="star" style="width:12px;height:12px;color:var(--gold);fill:var(--gold);"></i>
+      <i data-lucide="star" style="width:12px;height:12px;color:var(--gold);fill:var(--gold);"></i>
+      <i data-lucide="star" style="width:12px;height:12px;color:var(--gold);fill:var(--gold);"></i>
+      <i data-lucide="star" style="width:12px;height:12px;color:var(--gold);fill:var(--gold);"></i>
+      <i data-lucide="star" style="width:12px;height:12px;color:var(--gold);fill:var(--gold);"></i>
+      <span>5.0 Google Maps</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Icons ── */
+lucide.createIcons();
+
+/* ── Nav scroll ── */
+function g(id){
+  var el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
 }
 
-function filterBranches(city, btn) {
-  currentFilter = city;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderBranches(city);
+/* ── Mobile menu ── */
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
 }
 
-function openBooking() {
-  document.getElementById('bookingModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
+/* ── Marquee ── */
+(function(){
+  var items=['Haircut Classic','Shave & Trim','Paket Premium','Hair Coloring','Creambath','Keriting & Rebonding','Fade & Texture','Grooming Premium','Home of Gentleman','Sukahati Cibinong'];
+  var html=items.concat(items).concat(items).concat(items)
+    .map(function(t){return'<span class="marquee-item"><span class="marquee-dot"></span>'+t+'</span>';})
+    .join('');
+  document.getElementById('marquee').innerHTML=html;
+})();
 
-function openBookingBranch(branchId, branchName) {
-  openBooking();
-  const sel = document.getElementById('bookBranch');
-  sel.value = branchId;
-  document.getElementById('selectedBranchText').textContent = branchName;
-  document.getElementById('selectedBranchInfo').style.display = 'flex';
-  updateBarbers();
-}
-
-function closeBooking() {
-  document.getElementById('bookingModal').classList.remove('open');
-  document.body.style.overflow = '';
-  selectedBarber = '';
-}
-
-document.getElementById('bookingModal').addEventListener('click', function(e) {
-  if (e.target === this) closeBooking();
-});
-
-function updateBarbers() {
-  const branchId = document.getElementById('bookBranch').value;
-  const group = document.getElementById('barberGroup');
-  const selector = document.getElementById('barberSelector');
-  selectedBarber = '';
-  if (!branchId) { group.style.display = 'none'; return; }
-  const barbers = barbersByBranch[branchId] || [];
-  const branchData = branches.find(b => b.id === branchId);
-  if (branchData) {
-    document.getElementById('selectedBranchText').textContent = `${branchData.area} — ${branchData.name}`;
-    document.getElementById('selectedBranchInfo').style.display = 'flex';
+/* ── Booking → WhatsApp ── */
+function kirimWA(){
+  var nama=document.getElementById('nama').value.trim();
+  var nohp=document.getElementById('nohp').value.trim();
+  var tanggal=document.getElementById('tanggal').value;
+  var jam=document.getElementById('jam').value;
+  var barber=document.getElementById('barber').value||'Terserah yang tersedia';
+  var layanan=document.getElementById('layanan').value;
+  var catatan=document.getElementById('catatan').value.trim();
+  if(!nama||!nohp||!tanggal||!jam||!layanan){
+    alert('Mohon lengkapi: Nama, No. WhatsApp, Tanggal, Jam, dan Layanan.');return;
   }
-  selector.innerHTML = barbers.map(name => `
-    <label class="barber-option" onclick="selectBarber(this, '${name}')">
-      <input type="radio" name="barber" value="${name}">
-      <div class="barber-avatar-sm"><i class="fas fa-user"></i></div>
-      <div>
-        <div class="barber-option-name">${name}</div>
-        <div class="barber-option-role">Barber</div>
-      </div>
-    </label>
-  `).join('');
-  group.style.display = 'block';
+  var tgl=new Date(tanggal);
+  var hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][tgl.getDay()];
+  var tglStr=hari+', '+tgl.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  var msg='*BOOKING — PAP LEVEL UP BARBERSHOP*\n\n'
+    +'Nama       : '+nama+'\n'
+    +'No. WA     : '+nohp+'\n'
+    +'Tanggal    : '+tglStr+'\n'
+    +'Jam        : '+jam+'\n'
+    +'Barber     : '+barber+'\n'
+    +'Layanan    : '+layanan+'\n'
+    +(catatan?'Catatan    : '+catatan+'\n':'')
+    +'\nMohon konfirmasi ketersediaan jadwal. Terima kasih.';
+  var url='https://wa.me/6281316091504?text='+encodeURIComponent(msg);
+  document.getElementById('bform').style.display='none';
+  var sm=document.getElementById('smsg');
+  sm.style.display='block';
+  document.getElementById('retry').onclick=function(){window.open(url,'_blank');};
+  window.open(url,'_blank');
+  lucide.createIcons();
 }
-
-function selectBarber(el, name) {
-  document.querySelectorAll('.barber-option').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  selectedBarber = name;
-}
-
-function submitBooking() {
-  const name = document.getElementById('bookName').value.trim();
-  const phone = document.getElementById('bookPhone').value.trim();
-  const branch = document.getElementById('bookBranch').value;
-  const service = document.getElementById('bookService').value;
-  const date = document.getElementById('bookDate').value;
-
-  if (!name || !phone || !branch || !service || !date) {
-    alert('Harap lengkapi semua informasi sebelum melanjutkan.');
-    return;
-  }
-
-  const branchData = branches.find(b => b.id === branch);
-  const branchName = branchData ? `${branchData.area} — ${branchData.name}` : branch;
-  const dateObj = new Date(date);
-  const dateStr = dateObj.toLocaleDateString('id-ID', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
-  const timeStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
-
-  const msg = `Halo Pixel Barbershop! 👋\n\nSaya ingin booking:\n\n` +
-    `👤 Nama: ${name}\n` +
-    `📱 WhatsApp: ${phone}\n` +
-    `📍 Cabang: ${branchName}\n` +
-    `✂️ Layanan: ${service}\n` +
-    (selectedBarber ? `💈 Barber: ${selectedBarber}\n` : '') +
-    `🗓️ Tanggal: ${dateStr}\n` +
-    `🕐 Waktu: ${timeStr}\n\n` +
-    `Mohon konfirmasinya. Terima kasih! 🙏`;
-
-  const waNum = '6281234567890';
-  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank');
-}
-
-function toggleMobileNav() {
-  document.getElementById('mobileNav').classList.toggle('open');
-}
-
-function closeMobileNav() {
-  document.getElementById('mobileNav').classList.remove('open');
-}
-
-const marqueeItems = ['IMPECCABLE', 'ARTISAN', 'REFINED', 'BUKA SETIAP HARI', 'PREMIUM BARBERSHOP', '16+ CABANG', 'BOOKING ONLINE', 'FREE DRINK'];
-const track = document.getElementById('marqueeTrack');
-[...marqueeItems, ...marqueeItems].forEach(item => {
-  const el = document.createElement('span');
-  el.className = 'marquee-item';
-  el.innerHTML = `${item}<span class="marquee-dot"></span>`;
-  track.appendChild(el);
-});
-
-renderBranches('all');
-
-const now = new Date();
-now.setHours(now.getHours() + 1, 0, 0, 0);
-const pad = n => String(n).padStart(2,'0');
-document.getElementById('bookDate').value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:00`;
 </script>
 </body>
 </html>
